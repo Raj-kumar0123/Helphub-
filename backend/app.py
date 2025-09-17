@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 @app.route('/victims', methods=['POST'])
 def add_victim():
-    data = request.form   # form से data आएगा
+    data = request.form  
     name = data['name']
     location = data['location']
     contact = data['contact']
