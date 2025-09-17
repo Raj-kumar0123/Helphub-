@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Relief Coordination Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      color: #333;
+      background: #f9f9f9;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10%;
+      background: #109982;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h2 {
+      color: #f39c12;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    .btn-theme {
+      padding: 8px 15px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      color: #fff;
+    }
+    .btn-primary { background: #e74c3c; }
+    .btn-secondary { background: #27ae60; }
+
+    /* HERO */
+    .hero {
+      background: url('https://img.freepik.com/free-vector/volunteers-donating-food-concept-illustration_114360-22005.jpg') no-repeat center/cover;
+      padding: 60px 10%;
+      text-align: center;
+      color: #cfc30f;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color:aquamarine
+    }
+    .hero p {
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+      color:#345052
+    }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 40px 10%;
+      background: #345052;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f5b433;
+      flex: 1;
+    }
+    .stat-box h3 {
+      font-size: 1.5rem;
+      color: #0b813c;
+    }
+
+    /* MAP */
+    .map-section img {
+      width: 100%;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    /* HOW IT WORKS */
+    .how-it-works {
+      padding: 40px 10%;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      text-align: center;
+      background-color: #e74c3c;
+    }
+    .step {
+      flex: 1;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* STORIES */
+    .stories {
+      padding: 40px 10%;
+      background: #1a263d;
+    }
+    .story-list {
+      display: flex;
+      gap: 20px;
+      background-color: #f5b433;
+    }
+    .story {
+      flex: 1;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 40px 10%;
+      background: #fff;
+    }
+    .faq h2 {
+      margin-bottom: 20px;
+    }
+    .faq-item {
+      margin-bottom: 10px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      padding: 10px;
+      background: #f3f4f6;
+      border-radius: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: #752727ff;
+      padding: 20px 10%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h2>HelpHub</h2>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Stories</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </nav>
+    <button class="btn-theme btn-secondary">Login</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero"> 
+<IMG SRC=https://www.calfac.org/wp-content/uploads/2023/08/Disaster-Relief.webp" height="600" width="600" alt="Disaster Relief">
+
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-box">
+      <h3>1000+</h3>
+      <p>donaters</p>
+    </div>
+    <div class="stat-box">
+      <h3>500+</h3>
+      <p>Requests Fulfilled</p>
+    </div>
+    <div class="stat-box">
+      <h3>100+</h3>
+      <p>NGOS</p>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <h2>Live Crisis Map</h2>
+    <p>See zones of emergency and critical requests in real-time</p>
+    <img src="https://thumbs.dreamstime.com/z/crisis-world-map-vector-image-crisis-world-map-map-gray-blue-tones-red-exclamation-marks-177863160.jpg?msockid=df38086692fd11f0b372ba6ae1bff066" height="500" alt="Live Crisis Map">
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="step">
+      <h3>1. Submit Request</h3>
+      <p>Fill in your needs in just a few clicks.</p>
+    </div>
+    <div class="step">
+      <h3>2. Get Connected</h3>
+      <p>We match you with nearby donaters and NGOs.</p>
+    </div>
+    <div class="step">
+      <h3>3. Relief Delivered</h3>
+      <p>Receive help from trusted sources quickly.</p>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="stories">
+    <h2>Stories of Hope</h2>
+    <div class="story-list">
+      <div class="story">
+        <p>"helpers reached our village in just 2 hours. Life-saving support!"</p>
+        <small>- Aditi, Bihar</small>
+      </div>
+      <div class="story">
+        <p>"The platform connected me with NGOs that provided food for my family."</p>
+        <small>- Ramesh, Assam</small>
+      </div>
+      <div class="story">
+        <p>"This initiative gave us hope when everything felt lost."</p>
+        <small>- Sunita, Odisha</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <details>
+        <summary>What is this platform?</summary>
+        <p>A platform connecting disaster survivors with donaters and organizations.</p>
+      </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>Is it free to use?</summary>
+        <p>Yes, this service is completely free for everyone.</p>
+      </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>How can I donater?</summary>
+        <p>Click "I want to Donater" and register yourself.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 HelpHub. All Rights Reserved.</p>
+    <p>Stay Updated: [Email Subscribe Box Placeholder]</p>
+  </footer>
+
+</body>
+</html>
