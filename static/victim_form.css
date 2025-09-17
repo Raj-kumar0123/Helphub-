@@ -1,0 +1,88 @@
+/* Page background */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: flex-start;  /* Form ko left align */
+  align-items: center;          /* Vertically center */
+  background: url('../static/images/victim.jpg') no-repeat center center fixed; 
+  background-size: cover;
+  font-family: Arial, sans-serif;
+
+  padding-left: 120px; /* Form ko aur left shift karne ke liye spacing badhai */
+}
+
+/* Transparent form box */
+.form-container {
+  background-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  text-align: center;
+
+  transform: translateX(-50px); /* Extra left move for fine adjustment */
+}
+
+/* Heading */
+h2 {
+  color: #000;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin: 10px 0 6px;
+  color: #000;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Input & Select */
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  border-color: #27ae60;
+  box-shadow: 0 0 6px rgba(39, 174, 96, 0.4);
+}
+
+/* Button */
+button {
+  width: 100%;
+  background-color: #27ae60;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  background-color: #1f8a4c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+
