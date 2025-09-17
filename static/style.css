@@ -41,3 +41,57 @@ body {
         button:hover {
             background: #0056b3;
         }
+             /* Page ka background */
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('../static/images/ngo-bg.jpeg') no-repeat center center fixed; 
+      /* apni image ka correct path lagaye (e.g., static/images/ngo-bg.jpg) */
+      background-size: cover;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Transparent form box */
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.2); /* Transparent white */
+      backdrop-filter: blur(10px); /* Glass effect */
+      -webkit-backdrop-filter: blur(10px); 
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h2 {
+      color: #fff; /* Heading ko white rakha */
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #fff; /* Labels ko white */
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #1f8a4c;
+    }   
