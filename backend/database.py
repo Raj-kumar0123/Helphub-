@@ -6,8 +6,8 @@ def get_db_connection():
     try:
         conn = mysql.connector.connect(
             host="localhost",
-            user="root",          # <-- अपना MySQL username डालो
-            password="RAJ@123",          # <-- यहाँ MySQL का password डालो
+            user="root",          
+            password="RAJ@123",         
             database="helphub",
             port=3306
         )
