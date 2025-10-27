@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnergyAid Connect - NGO Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0079db",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1a23",
+                        "primary-teal": "#00796B",
+                        "secondary-teal": "#00A99D",
+                        "accent-teal": "#4DB6AC",
+                        "accent-yellow": "#FFC107",
+                        "text-light": "#333333",
+                        "text-dark": "#f5f7f8",
+                        "off-white": "#F4F7F6"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                      'glow': '0 0 15px rgba(0, 121, 107, 0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(0, 121, 107, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(0, 121, 107, 0.6); }
+        }
+        .animate-glow {
+            animation: glow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="flex h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-gray-800 shadow-md flex flex-col transition-all duration-300">
+<div class="flex items-center justify-center p-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-br from-primary-teal to-secondary-teal">
+<div class="flex items-center gap-2">
+<svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" fill-rule="evenodd"></path></svg>
+<h1 class="text-xl font-bold text-white">EnergyAid</h1>
+</div>
+</div>
+<nav class="flex-1 px-2 py-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-lg bg-primary-teal/10 dark:bg-primary-teal/20 text-primary-teal dark:text-accent-teal transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard Overview
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">checklist</span>
+                    Victim Requests
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+                    Map / Locations
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">chat</span>
+                    Messages / Chat
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+</aside>
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="bg-white dark:bg-gray-800 shadow-sm flex-shrink-0">
+<div class="container mx-auto px-6 py-3">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200">Hope Foundation</h2>
+<div class="flex items-center gap-4">
+<button class="relative text-gray-600 dark:text-gray-300 hover:text-primary-teal transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 h-2 w-2 bg-accent-yellow rounded-full"></span>
+</button>
+<button class="text-gray-600 dark:text-gray-300 hover:text-primary-teal transition-colors duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="text-gray-600 dark:text-gray-300 hover:text-primary-teal transition-colors duration-200">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-x-hidden overflow-y-auto bg-off-white dark:bg-background-dark p-6">
+<div class="container mx-auto">
+<!-- Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-glow transition-shadow duration-300 transform hover:-translate-y-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary-teal">list_alt</span>
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Requests</p>
+<p class="text-3xl font-bold text-gray-800 dark:text-white">1,234</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-glow transition-shadow duration-300 transform hover:-translate-y-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-accent-teal">local_shipping</span>
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Active Responding</p>
+<p class="text-3xl font-bold text-gray-800 dark:text-white">56</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-glow transition-shadow duration-300 transform hover:-translate-y-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-green-500">task_alt</span>
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Completed Helps</p>
+<p class="text-3xl font-bold text-gray-800 dark:text-white">789</p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-glow transition-shadow duration-300 transform hover:-translate-y-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-yellow-500">pending</span>
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Pending Requests</p>
+<p class="text-3xl font-bold text-gray-800 dark:text-white">45</p>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Table -->
+<div class="lg:col-span-2 bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+<tr>
+<th class="px-6 py-3" scope="col">Victim Name</th>
+<th class="px-6 py-3" scope="col">Contact Info</th>
+<th class="px-6 py-3" scope="col">Location</th>
+<th class="px-6 py-3" scope="col">Help Type</th>
+<th class="px-6 py-3" scope="col">Status</th>
+<th class="px-6 py-3" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-200">
+<td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">John Doe</td>
+<td class="px-6 py-4">john.doe@email.com</td>
+<td class="px-6 py-4">New York, NY <button class="ml-2 text-primary-teal hover:text-secondary-teal"><span class="material-symbols-outlined text-base">visibility</span></button></td>
+<td class="px-6 py-4">Bill Payment</td>
+<td class="px-6 py-4"><span class="px-2 py-1 font-semibold leading-tight text-yellow-700 bg-yellow-100 rounded-full dark:bg-yellow-700 dark:text-yellow-100">Pending</span></td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="px-3 py-1 text-xs font-medium text-center text-white bg-primary-teal rounded-lg hover:bg-secondary-teal focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 transition-colors duration-200 shadow-sm hover:shadow-md">Accept</button>
+<button class="px-3 py-1 text-xs font-medium text-center text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700 transition-colors duration-200">Details</button>
+</td>
+</tr>
+<tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-200">
+<td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">Jane Smith</td>
+<td class="px-6 py-4">jane.smith@email.com</td>
+<td class="px-6 py-4">Los Angeles, CA <button class="ml-2 text-primary-teal hover:text-secondary-teal"><span class="material-symbols-outlined text-base">visibility</span></button></td>
+<td class="px-6 py-4">Heater Repair</td>
+<td class="px-6 py-4"><span class="px-2 py-1 font-semibold leading-tight text-blue-700 bg-blue-100 rounded-full dark:bg-blue-700 dark:text-blue-100">Active</span></td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="px-3 py-1 text-xs font-medium text-center text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700 transition-colors duration-200">Details</button>
+</td>
+</tr>
+<tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-200">
+<td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">Peter Jones</td>
+<td class="px-6 py-4">peter.jones@email.com</td>
+<td class="px-6 py-4">Chicago, IL <button class="ml-2 text-primary-teal hover:text-secondary-teal"><span class="material-symbols-outlined text-base">visibility</span></button></td>
+<td class="px-6 py-4">Bill Payment</td>
+<td class="px-6 py-4"><span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">Completed</span></td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="px-3 py-1 text-xs font-medium text-center text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700 transition-colors duration-200">Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Map -->
+<div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
+<h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Victim Locations</h3>
+<div class="w-full h-96 bg-center bg-no-repeat bg-cover rounded-lg object-cover relative" data-alt="Map showing pinned locations of energy aid requests." data-location="United States" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDz7B6iR5V_Ef3Fi8xP5kYNOmA0LFueIJXROIblGA9UAfGDvqOjoT0Je2NiqLNG0UPLrkDYZ9QohthsP85Lc_KSimrNPmNfwaaIZRMEyMacr5lnveN7jran8tUaSzBHJkwOB6jJ_gKJtlno7QeS9vw8pl48laT9uiOVeqYiphMXPN9Hcp64qN8gZxDi6veeNSv9tyagJ9Iop6ePY6U4y0WcNX88ZSihZXrZzypqKgcfJcVOkJAoOPTHi-Fo8Rncv2JJKNFGO0ra_A");'>
+<div class="absolute top-1/4 left-1/3 transform -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-4xl text-red-500 drop-shadow-lg">location_on</span>
+</div>
+<div class="absolute top-1/2 left-2/3 transform -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-4xl text-red-500 drop-shadow-lg">location_on</span>
+</div>
+<div class="absolute top-2/3 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-4xl text-red-500 drop-shadow-lg">location_on</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-gray-800 text-center p-4 text-sm text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-700">
+                © 2025 EnergyAid Connect | Empowering Energy Victims through NGO Collaboration.
+            </footer>
+</div>
+</div>
+</body></html>
