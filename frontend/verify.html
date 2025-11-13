@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification - HelpHub</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #c9d6ff, #e2e2e2);
+            font-family: 'Poppins', sans-serif;
+        }
+        .verify-box {
+            width: 400px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 40px;
+            text-align: center;
+        }
+        h2 {
+            color: #512da8;
+            margin-bottom: 18px;
+        }
+        p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            background: #512da8;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #3f1fa2;
+        }
+        .message {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-box">
+        <h2>Email Verification</h2>
+        <p>We’ve sent a 6‑digit OTP to your email.<br>Enter it below to verify your account.</p>
+
+        <form action="http://127.0.0.1:5000/verify_otp" method="POST">
+            <input type="hidden" name="email" id="emailInput">
+            <input type="text" name="otp" maxlength="6" placeholder="Enter OTP" required>
+            <button type="submit">Verify OTP</button>
+        </form>
+        <div class="message">
+            Didn’t get the code? <a href="#" onclick="resendOTP(event)">Resend</a>
+        </div>
+    </div>
+
+    <script>
+        // automatically inject email from query string into hidden input
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('emailInput').value = urlParams.get('email') || '';
+
+        function resendOTP(e){
+            e.preventDefault();
+            alert("Resend OTP functionality can be added here (same as initial send_otp_email).");
+        }
+    </script>
+</body>
+</html>

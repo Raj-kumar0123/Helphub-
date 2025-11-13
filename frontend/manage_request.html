@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HelpHub - Manage Victim Requests</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#14B8A6",
+              "background-light": "#F9FAFB",
+              "background-dark": "#111827",
+              "content-light": "#FFFFFF",
+              "content-dark": "#1F2937",
+              "border-light": "#E5E7EB",
+              "border-dark": "#374151",
+              "text-light-primary": "#111827",
+              "text-dark-primary": "#F9FAFB",
+              "text-light-secondary": "#6B7280",
+              "text-dark-secondary": "#9CA3AF",
+              "status-pending": "#FBBF24",
+              "status-active": "#3B82F6",
+              "status-completed": "#10B981"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<div class="flex h-full w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen min-w-[260px] max-w-[260px] flex-col justify-between bg-content-light dark:bg-content-dark p-4 border-r border-border-light dark:border-border-dark sticky top-0">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="HelpHub logo with abstract shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8YnCUHsXbqv4Zd54GWynlzMV1Qyc-PV0GZCDi-7pup2EMQgcSHInFM2z7B38n8Pup17VmwTMTD8dLMuJFMfJihFwiG0xt7CiFAGTHK0Srnx-EuAod0sEeCOckIJ_r4CzTVMm9mmp5sLybNOD9X_pAEGSNyuhuVhVy8FCftgcVhcQ3VW0r9utncrGragHfII8ZE6BseL7PbEVJnK2noiF9LA30zfLfqcISj1-IINJusU4YyWPHJ-ynhtMIZp4ubTH2BvOJTW6QplnE");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal">HelpHub</h1>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal">NGO Coordination</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-primary dark:text-dark-primary hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-light-secondary dark:text-dark-secondary">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined font-bold">list_alt</span>
+<p class="text-sm font-bold leading-normal">Manage Requests</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-primary dark:text-dark-primary hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-light-secondary dark:text-dark-secondary">book</span>
+<p class="text-sm font-medium leading-normal">Resources</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-primary dark:text-dark-primary hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-light-secondary dark:text-dark-secondary">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-text-light-primary dark:text-dark-primary hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-text-light-secondary dark:text-dark-secondary">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2 p-3 bg-background-light dark:bg-background-dark rounded-lg">
+<h3 class="text-text-light-primary dark:text-dark-primary font-bold">Need Help?</h3>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm">Our support team is here to assist you.</p>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] mt-2">
+<span class="truncate">Contact Support</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-10 py-4 bg-content-light dark:bg-content-dark sticky top-0 z-10">
+<div class="flex items-center gap-4 text-text-light-primary dark:text-dark-primary">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Manage Victim Requests</h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4">
+<label class="flex flex-col w-full max-w-sm">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+<div class="text-text-light-secondary dark:text-dark-secondary flex border-none bg-background-light dark:bg-background-dark items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-dark-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-background-light dark:bg-background-dark h-full placeholder:text-text-light-secondary placeholder:dark:text-dark-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search requests..." value=""/>
+</div>
+</label>
+<button class="relative flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-background-light dark:bg-background-dark text-text-light-secondary dark:text-dark-secondary hover:text-primary">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar of a person smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuqAXZsQWEeemv6j2VY3zckGANtBqWp8kO5Cm-SFJ6KNQF8oerlJdC2pCPWWEDK9Fzv1dHHFbWoV9xIV0-LccWq5J-LLvpQfEheCHh_ufTYb89K_ACxrJ5KHfgwblHMpGdufiqmf85tgPyozz4AD-sVJSee0sFqMBEDGRCo9b01hPvoFjS5XL4-PM4Wm05d1FyD44ryVIIsbaZhMGrtoGkMH_Pgy_6ncOU-ZefQ9i4wDbM2BC3FaQfwjq6D_d-qbxfXY67w6h92zci");'></div>
+<div class="flex flex-col text-left">
+<p class="text-text-light-primary dark:text-dark-primary text-sm font-medium">Jane Doe</p>
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs">Operator</p>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 flex-col p-8 gap-6">
+<!-- Chips/Filters -->
+<div class="flex gap-3 items-center">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-white pl-4 pr-2 text-sm font-medium">
+<p>All</p>
+<span>(12)</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-content-light dark:bg-content-dark border border-border-light dark:border-border-dark text-text-light-primary dark:text-dark-primary hover:bg-background-light hover:dark:bg-background-dark pl-4 pr-2 text-sm font-medium">
+<p>Pending</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-content-light dark:bg-content-dark border border-border-light dark:border-border-dark text-text-light-primary dark:text-dark-primary hover:bg-background-light hover:dark:bg-background-dark pl-4 pr-2 text-sm font-medium">
+<p>Active</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-content-light dark:bg-content-dark border border-border-light dark:border-border-dark text-text-light-primary dark:text-dark-primary hover:bg-background-light hover:dark:bg-background-dark pl-4 pr-2 text-sm font-medium">
+<p>Completed</p>
+</button>
+<div class="flex-grow"></div>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-content-light dark:bg-content-dark border border-border-light dark:border-border-dark text-text-light-primary dark:text-dark-primary hover:bg-background-light hover:dark:bg-background-dark px-4 text-sm font-medium">
+<p>Date</p>
+<span class="material-symbols-outlined text-base">arrow_drop_down</span>
+</button>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto @container">
+<div class="flex overflow-hidden rounded-lg border border-border-light dark:border-border-dark bg-content-light dark:bg-content-dark">
+<table class="w-full">
+<thead class="bg-background-light dark:bg-background-dark">
+<tr>
+<th class="px-4 py-3 text-left w-12 text-center"><input class="h-5 w-5 rounded border-2 border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/></th>
+<th class="px-4 py-3 text-left text-text-light-primary dark:text-dark-primary w-auto text-sm font-medium">Victim Name</th>
+<th class="px-4 py-3 text-left text-text-light-primary dark:text-dark-primary w-auto text-sm font-medium">Contact Info</th>
+<th class="px-4 py-3 text-left text-text-light-primary dark:text-dark-primary w-auto text-sm font-medium">Location</th>
+<th class="px-4 py-3 text-left text-text-light-primary dark:text-dark-primary w-auto text-sm font-medium">Help Type</th>
+<th class="px-4 py-3 text-left text-text-light-primary dark:text-dark-primary w-32 text-sm font-medium">Status</th>
+<th class="px-4 py-3 text-left text-text-light-primary dark:text-dark-primary w-52 text-sm font-medium">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-t-border-light dark:border-border-dark">
+<td class="h-[72px] px-4 py-2 w-12 text-center"><input class="h-5 w-5 rounded border-2 border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/></td>
+<td class="h-[72px] px-4 py-2 text-text-light-primary dark:text-dark-primary text-sm font-normal">Jane Doe</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">••••••••••</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">North City</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Shelter</td>
+<td class="h-[72px] px-4 py-2 w-32 text-sm font-normal"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-status-pending/20 text-status-pending"><div class="size-2 rounded-full bg-status-pending"></div><span class="font-medium text-xs">Pending</span></div></td>
+<td class="h-[72px] px-4 py-2 w-52 text-sm font-normal"><button class="h-8 px-4 rounded-lg bg-primary/20 text-primary hover:bg-primary/30 text-sm font-bold">Mark as Responding</button></td>
+</tr>
+<tr class="border-t border-t-border-light dark:border-border-dark bg-background-light/50 dark:bg-background-dark/50">
+<td class="h-[72px] px-4 py-2 w-12 text-center"><input class="h-5 w-5 rounded border-2 border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/></td>
+<td class="h-[72px] px-4 py-2 text-text-light-primary dark:text-dark-primary text-sm font-normal">John Smith</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">••••••••••</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">South Bay</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Medical</td>
+<td class="h-[72px] px-4 py-2 w-32 text-sm font-normal"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-status-active/20 text-status-active"><div class="size-2 rounded-full bg-status-active"></div><span class="font-medium text-xs">Active</span></div></td>
+<td class="h-[72px] px-4 py-2 w-52 text-sm font-normal"><button class="h-8 px-4 rounded-lg bg-status-active/20 text-status-active hover:bg-status-active/30 text-sm font-bold">Complete</button></td>
+</tr>
+<tr class="border-t border-t-border-light dark:border-border-dark">
+<td class="h-[72px] px-4 py-2 w-12 text-center"><input class="h-5 w-5 rounded border-2 border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/></td>
+<td class="h-[72px] px-4 py-2 text-text-light-primary dark:text-dark-primary text-sm font-normal">Emily White</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">••••••••••</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Westwood</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Food</td>
+<td class="h-[72px] px-4 py-2 w-32 text-sm font-normal"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-status-pending/20 text-status-pending"><div class="size-2 rounded-full bg-status-pending"></div><span class="font-medium text-xs">Pending</span></div></td>
+<td class="h-[72px] px-4 py-2 w-52 text-sm font-normal"><button class="h-8 px-4 rounded-lg bg-primary/20 text-primary hover:bg-primary/30 text-sm font-bold">Mark as Responding</button></td>
+</tr>
+<tr class="border-t border-t-border-light dark:border-border-dark bg-background-light/50 dark:bg-background-dark/50">
+<td class="h-[72px] px-4 py-2 w-12 text-center"><input class="h-5 w-5 rounded border-2 border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/></td>
+<td class="h-[72px] px-4 py-2 text-text-light-primary dark:text-dark-primary text-sm font-normal">Alex Johnson</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">••••••••••</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">East Valley</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Legal Aid</td>
+<td class="h-[72px] px-4 py-2 w-32 text-sm font-normal"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-status-active/20 text-status-active"><div class="size-2 rounded-full bg-status-active"></div><span class="font-medium text-xs">Active</span></div></td>
+<td class="h-[72px] px-4 py-2 w-52 text-sm font-normal"><button class="h-8 px-4 rounded-lg bg-status-active/20 text-status-active hover:bg-status-active/30 text-sm font-bold">Complete</button></td>
+</tr>
+<tr class="border-t border-t-border-light dark:border-border-dark">
+<td class="h-[72px] px-4 py-2 w-12 text-center"><input class="h-5 w-5 rounded border-2 border-border-light dark:border-border-dark bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/></td>
+<td class="h-[72px] px-4 py-2 text-text-light-primary dark:text-dark-primary text-sm font-normal">Maria Garcia</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">••••••••••</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Downtown</td>
+<td class="h-[72px] px-4 py-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal">Shelter</td>
+<td class="h-[72px] px-4 py-2 w-32 text-sm font-normal"><div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-status-completed/20 text-status-completed"><div class="size-2 rounded-full bg-status-completed"></div><span class="font-medium text-xs">Completed</span></div></td>
+<td class="h-[72px] px-4 py-2 w-52 text-sm font-normal"><button class="h-8 px-4 rounded-lg bg-content-light dark:bg-content-dark border border-border-light dark:border-border-dark text-text-light-secondary dark:text-dark-secondary text-sm font-bold">View Details</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- EmptyState (can be shown conditionally) -->
+<!-- <div class="flex flex-col px-4 py-24 items-center justify-center">
+                        <div class="flex flex-col items-center gap-6 text-center">
+                             <div class="text-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-24 h-24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="flex max-w-md flex-col items-center gap-2">
+                                <p class="text-text-light-primary dark:text-dark-primary text-lg font-bold leading-tight tracking-[-0.015em]">All requests have been addressed!</p>
+                                <p class="text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal">There are currently no pending or active requests. New requests will appear here as they come in.</p>
+                            </div>
+                            <button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2">
+                                <span class="material-symbols-outlined text-base">refresh</span>
+                                <span class="truncate">Refresh List</span>
+                            </button>
+                        </div>
+                    </div> -->
+</div>
+</main>
+</div>
+</div>
+</body></html>

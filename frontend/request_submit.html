@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help Request Submitted - HelpHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        @keyframes checkmark-animation {
+            0% {
+                stroke-dashoffset: 80;
+                transform: scale(0.8);
+            }
+            50% {
+                stroke-dashoffset: 0;
+                transform: scale(1.1);
+            }
+            100% {
+                stroke-dashoffset: 0;
+                transform: scale(1);
+            }
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101c22",
+            },
+            fontFamily: {
+              "display": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex w-full items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 px-10 py-3">
+<div class="flex items-center gap-4 text-gray-800 dark:text-gray-200">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_330">
+<rect fill="white" height="48" width="48"></rect>
+</clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">HelpHub</h2>
+</div>
+</header>
+<div class="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
+<div class="layout-content-container flex w-full max-w-2xl flex-col items-center rounded-xl bg-white dark:bg-gray-900/50 shadow-lg p-6 sm:p-10 text-center">
+<div class="mb-4">
+<svg class="checkmark" height="80" viewbox="0 0 52 52" width="80" xmlns="http://www.w3.org/2000/svg">
+<circle class="checkmark__circle" cx="26" cy="26" fill="none" r="25" stroke="#4ADE80" stroke-width="3"></circle>
+<path class="checkmark__check" d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none" stroke="#4ADE80" stroke-width="4"></path>
+</svg>
+</div>
+<h1 class="text-gray-900 dark:text-white text-[28px] sm:text-[32px] font-bold leading-tight tracking-tight pb-3 pt-2">Your Help Request Has Been Submitted Successfully 💙</h1>
+<h2 class="text-gray-800 dark:text-gray-200 text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-2">
+                        Our support teams and partner NGOs have been notified of your situation.
+                    </h2>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal pb-6 pt-1">
+                        Your details have been safely recorded. A relief worker will reach out to you soon.
+                    </p>
+<div class="w-full space-y-4 mb-8 text-left text-sm text-gray-700 dark:text-gray-300 bg-background-light dark:bg-background-dark p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+<div class="flex items-center">
+<span class="material-symbols-outlined mr-3 text-primary" data-icon="query_stats">query_stats</span>
+<span>You can check your request status in the Track My Request section soon.</span>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined mr-3 text-primary" data-icon="smartphone">smartphone</span>
+<span>Stay safe and keep your phone reachable.</span>
+</div>
+</div>
+<div class="flex w-full justify-center pt-3">
+  <a href="index.html"
+     class="flex w-full max-w-[280px] cursor-pointer items-center justify-center overflow-hidden 
+            rounded-xl h-12 px-5 bg-primary text-white text-base font-bold leading-normal 
+            tracking-[0.015em] hover:bg-opacity-90 transition-colors no-underline">
+     <span class="truncate">Return to Home</span>
+  </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>
