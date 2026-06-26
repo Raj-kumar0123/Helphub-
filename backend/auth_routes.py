@@ -6,9 +6,7 @@ from email.message import EmailMessage
 
 auth = Blueprint('auth', __name__)
 
-# -----------------------------------------------------------
-# 🔹 SIGNUP with Email OTP Verification
-# -----------------------------------------------------------
+
 @auth.route('/signup', methods=['POST'])
 def signup():
     try:
@@ -19,15 +17,15 @@ def signup():
         if not name or not email or not password:
             return "Missing fields", 400
 
-        # 🔸 Generate OTP and hash password
+        
         otp = str(random.randint(100000, 999999))
         hashed_password = generate_password_hash(password)
 
-        # 🔸 Database connection
+        
         conn = get_db_connection()
         cur = conn.cursor()
 
-        # Insert user with OTP and is_verified=False
+        
         cur.execute("""INSERT INTO users (name, email, password, otp, is_verified)
                        VALUES (%s, %s, %s, %s, %s)""",
                     (name, email, hashed_password, otp, False))
@@ -37,7 +35,6 @@ def signup():
 
         print(f"✅ Signup success for: {email} - OTP generated: {otp}")
 
-        # 🔸 Send OTP email
         try:
             msg = EmailMessage()
             msg['Subject'] = "HelpHub Email Verification OTP"
@@ -54,7 +51,7 @@ def signup():
         except Exception as e:
             print(f"❌ Failed to send OTP email: {e}")
 
-        # Redirect user to OTP verify page
+        
         return redirect(f'/frontend/verify.html?email={email}')
 
     except Exception as e:
@@ -62,9 +59,7 @@ def signup():
         return "Signup failed!", 500
 
 
-# -----------------------------------------------------------
-# 🔹 LOGIN (Only if verified)
-# -----------------------------------------------------------
+
 @auth.route('/login', methods=['POST'])
 def login():
     try:
@@ -91,7 +86,7 @@ def login():
 
         session['user'] = user['email']
         print(f"✅ Login success for: {email}")
-        return redirect('/frontend/hhhhhh.html')
+        return redirect('/frontend/ABC.html')
 
     except Exception as e:
         print("❌ Login error:", e)

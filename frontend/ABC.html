@@ -1,9 +1,9 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Disaster Relief Request Interface</title>
+  <title>helphub ngo dashboard</title>
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, sans-serif;
@@ -17,7 +17,7 @@
       color: #004d40;
     }
 
-    /* Toolbar */
+    
     .toolbar {
       display: flex;
       justify-content: center;
@@ -32,7 +32,7 @@
       font-size: 14px;
     }
 
-    /* Requests Grid */
+
     .request-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -106,7 +106,7 @@
       font-size: 14px;
     }
 
-    /* Buttons */
+
     .btn {
       padding: 10px 15px;
       border: none;
@@ -132,7 +132,7 @@
 </head>
 <body>
 
-  <h2>🌍 Disaster Relief Request Interface</h2>
+  <h2>HelpHub NGO Interface</h2>
 
   <!-- Toolbar -->
   <div class="toolbar">
@@ -169,20 +169,19 @@
       </select>
 
       <div class="modal-footer">
-        <button class="btn btn-primary" onclick="saveResponse()">💾 Save</button>
+        
         <button class="btn btn-danger" onclick="closeModal()">❌ Close</button>
       </div>
     </div>
   </div>
   <div class="modal-footer">
-  <button class="btn btn-primary" onclick="saveResponse()">💾 Save</button>
+
   <button class="btn btn-success" id="removeBtn" onclick="removeRequest()">🗑 Remove</button>
   <button class="btn btn-danger" onclick="closeModal()">❌ Close</button>
 </div>
 
 
   <script>
-    // Sample requests data
     let requests = [
       {id: 1, type: "Food", location: "Delhi", victim: "50 people stuck in flood", status: "pending"},
       {id: 2, type: "Medical", location: "Lucknow", victim: "10 injured, need doctors", status: "progress"},
@@ -238,7 +237,7 @@
       renderRequests();
     }
 
-    // Initialize
+    
     renderRequests();
     function openModal(id) {
   selectedRequest = requests.find(r => r.id === id);
@@ -248,7 +247,7 @@
   document.getElementById("reqStatus").innerText = selectedRequest.status.toUpperCase();
   document.getElementById("statusUpdate").value = selectedRequest.status;
 
-  // Show Remove button only if status is completed
+ 
   if (selectedRequest.status === "completed") {
     document.getElementById("removeBtn").style.display = "inline-block";
   } else {

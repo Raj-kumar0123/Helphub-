@@ -4,21 +4,26 @@
   <meta charset="UTF-8">
   <title>Victim Registration</title>
   <link rel="stylesheet" href="../static/victim_form.css">
-
-</head>
+  </head>
 <body>
-    <script src="static/script.js"></script>
     <div class="form-container">
         <h2>Victim Registration</h2>
-        <form action="http://localhost:5000/victims" method="POST">
+        <form action="http://localhost:5000/victims" method="POST" onsubmit="return validateForm()">
+    
     <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required>
+    <input type="text" id="name" name="name" required 
+           pattern="[A-Za-z\s]+" 
+           title="Name should only contain letters and spaces.">
 
     <label for="location">Location:</label>
-    <input type="text" id="location" name="location" required>
+    <input type="text" id="location" name="location" required 
+           pattern="[A-Za-z0-9\s,.-]+" 
+           title="Location can contain letters, numbers, spaces, commas, periods, and hyphens.">
 
     <label for="contact">Contact:</label>
-    <input type="text" id="contact" name="contact" required>
+    <input type="text" id="contact" name="contact" required 
+           pattern="[0-9]{10}" 
+           title="Contact must be a 10-digit phone number.">
 
     <label for="help_type">Type of Help Needed:</label>
     <select id="help_type" name="help_type" required>
@@ -27,12 +32,25 @@
         <option value="Food">Food</option>
         <option value="Shelter">Shelter</option>
         <option value="Clothing">Clothing</option>
-        
     </select>
 
     <button type="submit">Submit</button>
 </form>
 
     </div>
+    <script>
+        function validateForm() {
+            var helpType = document.getElementById("help_type").value;
+            
+            
+            if (helpType === "") {
+                alert("Please select a valid Type of Help Needed.");
+                return false;
+            }
+            
+            return true; 
+        }
+    </script>
+    <script src="static/script.js"></script>
 </body>
 </html>
